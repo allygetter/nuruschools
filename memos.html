@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memos & Downloads | Benuru Group of Schools</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <img src="assets/logo.png" alt="Benuru Logo" class="logo">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="staff.html">Our Staff</a>
+        <a href="memos.html" class="active">Memos</a>
+        <a href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="container">
+    <h2>Memos & Fee Schedules</h2>
+    <p>Below are the latest memos and downloadable resources shared by the school administration.</p>
+
+    <div id="memoList" class="memo-grid">Loading memos...</div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      © <span id="year"></span> Benuru Group of Schools | All Rights Reserved
+    </div>
+  </footer>
+
+  <script src="js/memos.js"></script>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

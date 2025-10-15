@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Benuru Group of Schools</title>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <img src="assets/logo.png" alt="Benuru Logo" class="logo">
+      <nav>
+        <a href="#about">About</a>
+        <a href="#academics">Academics</a>
+        <a href="#announcements">Announcements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+<button onclick="openWhatsApp()" class="whatsapp-btn">Chat on WhatsApp</button>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero container">
+    <h1>Benuru Group of Schools</h1>
+    <p>Endeavour to excel</p>
+    <p>PlayGroup   PP1     PP2   G1-G9</p>
+    <a href="#contact" class="btn">Contact Us</a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="container">
+    <h2>About Us</h2>
+    <p>
+      Benuru Group of Schools is committed to nurturing academic excellence and
+      moral integrity. Our mission is to provide holistic education that empowers
+      every learner to achieve their full potential.
+    </p>
+  </section>
+<button onclick="openWhatsApp()" class="whatsapp-btn">Chat on WhatsApp</button>
+
+  <!-- Academics Section -->
+  <section id="academics" class="container">
+    <h2>Academics</h2>
+    <p>
+      We offer quality education from Kindergarten to Secondary level,
+      following the Kenyan Competency-Based Curriculum (CBC) framework.
+    </p>
+  </section>
+
+  <!-- Announcements Section -->
+  <section id="announcements" class="container">
+    <h2>Latest Announcements</h2>
+    <div id="annList">Loading announcements...</div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="container">
+    <h2>Contact Us</h2>
+    <form id="contactForm">
+      <input name="name" placeholder="Your Name" required>
+      <input name="email" type="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your Message" required></textarea>
+      <button type="submit">Send</button>
+    </form>
+    <div id="contactResult"></div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      © <span id="year"></span> Benuru Group of Schools | All Rights Reserved
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script src="js/app.js"></script>
+  <script>
+    // auto-update year in footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
