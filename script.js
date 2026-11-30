@@ -1,82 +1,158 @@
-/* ================================
-   Benuru Group of Schools
-   script.js
-   ================================ */
 
-// === NAVIGATION TOGGLE ===
-const navToggle = document.querySelector('.nav-toggle');
-const navMenu = document.querySelector('.nav-menu');
+// =====================================================
+// WEBSITE JAVASCRIPT
+// Navigation, Smooth Scrolling, Slider and Contact Form
+// =====================================================
 
-navToggle.addEventListener('click', () => {
-  navMenu.classList.toggle('active');
-  navToggle.classList.toggle('open');
-});
+document.addEventListener('DOMContentLoaded', () => {
 
-// === SMOOTH SCROLL ===
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function (e) {
-    e.preventDefault();
-    document.querySelector(this.getAttribute('href')).scrollIntoView({
-      behavior: 'smooth'
+  // === NAVIGATION TOGGLE ===
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.querySelector('.nav-menu');
+
+  if (navToggle && navMenu) {
+    navToggle.addEventListener('click', () => {
+      const isActive = navMenu.classList.toggle('active');
+
+      navToggle.classList.toggle('open', isActive);
+      navToggle.setAttribute('aria-expanded', String(isActive));
     });
-    // Close mobile menu after click
-    navMenu.classList.remove('active');
-    navToggle.classList.remove('open');
-  });
-});
+  }
 
-// === SIMPLE SLIDER (HERO OR TESTIMONIALS) ===
-let currentSlide = 0;
-const slides = document.querySelectorAll('.slide');
+  // === SMOOTH SCROLL ===
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', event => {
+      const href = anchor.getAttribute('href');
 
-function showSlide(index) {
-  slides.forEach(slide => slide.classList.remove('active'));
-  slides[index].classList.add('active');
-}
+      if (!href || href === '#') return;
 
-if (slides.length > 0) {
-  showSlide(currentSlide);
-  setInterval(() => {
-    currentSlide = (currentSlide + 1) % slides.length;
-    showSlide(currentSlide);
-  }, 5000);
-}
+      const target = document.querySelector(href);
 
-// === FORM SUBMISSION (LIVE BACKEND INTEGRATION) ===
-const contactForm = document.querySelector('#contactForm');
+      if (target) {
+        event.preventDefault();
 
-if (contactForm) {
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
 
-    const name = contactForm.querySelector('#name').value.trim();
-    const email = contactForm.querySelector('#email').value.trim();
-    const message = contactForm.querySelector('#message').value.trim();
-
-    if (!name || !email || !message) {
-      alert('Please fill in all fields.');
-      return;
-    }
-
-    try {
-      const response = await fetch('http://localhost:5000/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message })
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        alert(`Thank you, ${name}! Your message has been sent successfully.`);
-        contactForm.reset();
-      } else {
-        alert(`Error: ${data.message || 'Something went wrong. Please try again later.'}`);
+        // Close mobile navigation
+        if (navMenu && navToggle) {
+          navMenu.classList.remove('active');
+          navToggle.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        }
       }
-    } catch (error) {
-      console.error('Submission Error:', error);
-      alert('Unable to connect to the server. Please check your internet or try again later.');
-    }
+    });
   });
-}
 
+  // === SIMPLE SLIDER ===
+  let currentSlide = 0;
+  const slides = document.querySelectorAll('.slide');
+
+  function showSlide(index) {
+    if (!slides.length) return;
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides.forEach((slide, i) => {
+      const isActive = i === currentSlide;
+
+      slide.classList.toggle('active', isActive);
+      slide.setAttribute('aria-hidden', String(!isActive));
+    });
+  }
+
+  if (slides.length > 0) {
+    showSlide(0);
+
+    if (slides.length > 1) {
+      setInterval(() => {
+        showSlide(currentSlide + 1);
+      }, 5000);
+    }
+  }
+
+  // === CONTACT FORM ===
+  const contactForm = document.querySelector('#contactForm');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      const nameField = contactForm.querySelector('#name');
+      const emailField = contactForm.querySelector('#email');
+      const messageField = contactForm.querySelector('#message');
+
+      if (!nameField || !emailField || !messageField) {
+        console.error('Contact form fields are missing.');
+        alert('Contact form configuration error.');
+        return;
+      }
+
+      const name = nameField.value.trim();
+      const email = emailField.value.trim();
+      const message = messageField.value.trim();
+
+      if (!name || !email || !message) {
+        alert('Please fill in all fields.');
+        return;
+      }
+
+      const submitButton = contactForm.querySelector(
+        '[type="submit"]'
+      );
+
+      try {
+        if (submitButton) {
+          submitButton.disabled = true;
+          submitButton.textContent = 'Sending...';
+        }
+
+        // IMPORTANT: Replace with your production API URL.
+        const API_URL = 'http://localhost:5000/api/contact';
+
+        const response = await fetch(API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            name,
+            email,
+            message
+          })
+        });
+
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(
+            data.message || `Server error (${response.status})`
+          );
+        }
+
+        alert(
+          `Thank you, ${name}! Your message has been sent successfully.`
+        );
+
+        contactForm.reset();
+
+      } catch (error) {
+        console.error('Contact Form Error:', error);
+
+        alert(
+          error.message ||
+          'Unable to send your message. Please try again later.'
+        );
+
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = 'Send Message';
+        }
+      }
+    });
+  }
+
+});
